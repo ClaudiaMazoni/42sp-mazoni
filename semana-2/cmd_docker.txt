@@ -1,0 +1,64 @@
+| Comando            | O que faz                                            |
+| ------------------ | ---------------------------------------------------- |
+| `docker --version` | Mostra a versão instalada do Docker                  |
+| `docker info`      | Exibe informações detalhadas sobre o ambiente Docker |
+| `docker ps`        | Lista **containers em execução**                     |
+| `docker ps -a`     | Lista **todos os containers** (inclusive parados)    |
+| `docker images`    | Lista imagens disponíveis localmente                 |
+| `docker version`   | Mostra versões do cliente e servidor Docker          |
+| Comando                        | O que faz                                                 |
+| ------------------------------ | --------------------------------------------------------- |
+| `docker run [imagem]`          | Cria e executa um container                               |
+| `docker run -d [imagem]`       | Roda em **modo background**                               |
+| `docker run -it [imagem] bash` | Roda o container interativamente com o shell              |
+| `docker start [nome ou id]`    | Inicia um container parado                                |
+| `docker stop [nome ou id]`     | Para um container em execução                             |
+| `docker restart [nome ou id]`  | Reinicia um container                                     |
+| `docker rm [nome ou id]`       | Remove um container parado                                |
+| `docker exec -it [nome] bash`  | Acessa o terminal dentro do container                     |
+| `docker logs [nome ou id]`     | Mostra logs do container                                  |
+| `docker inspect [nome ou id]`  | Mostra informações detalhadas (config, IP, volumes, etc.) |
+| Comando                                  | O que faz                                   |
+| ---------------------------------------- | ------------------------------------------- |
+| `docker pull [imagem]`                   | Baixa uma imagem do Docker Hub              |
+| `docker build -t [nome:tag] .`           | Cria uma imagem a partir de um `Dockerfile` |
+| `docker rmi [imagem]`                    | Remove uma imagem local                     |
+| `docker tag [imagem_id] [novo_nome:tag]` | Renomeia/versão uma imagem                  |
+| `docker history [imagem]`                | Mostra camadas (layers) de uma imagem       |
+| Comando                        | O que faz                                                         |
+| ------------------------------ | ----------------------------------------------------------------- |
+| `docker volume ls`             | Lista todos os volumes                                            |
+| `docker volume create [nome]`  | Cria um novo volume                                               |
+| `docker volume inspect [nome]` | Mostra detalhes de um volume                                      |
+| `docker volume rm [nome]`      | Remove um volume                                                  |
+| `docker system prune -a`       | Remove containers, imagens e volumes **não usados** (⚠️ cuidado!) |
+| Comando                                        | O que faz                       |
+| ---------------------------------------------- | ------------------------------- |
+| `docker network ls`                            | Lista redes existentes          |
+| `docker network create [nome]`                 | Cria uma nova rede              |
+| `docker network inspect [nome]`                | Mostra detalhes da rede         |
+| `docker network rm [nome]`                     | Remove uma rede                 |
+| `docker network connect [rede] [container]`    | Conecta um container a uma rede |
+| `docker network disconnect [rede] [container]` | Desconecta um container da rede |
+| Comando                  | O que faz                                            |
+| ------------------------ | ---------------------------------------------------- |
+| `docker-compose up`      | Sobe os containers definidos no `docker-compose.yml` |
+| `docker-compose up -d`   | Sobe em background                                   |
+| `docker-compose down`    | Para e remove containers e redes                     |
+| `docker-compose ps`      | Lista containers gerenciados pelo Compose            |
+| `docker-compose logs`    | Mostra logs dos containers                           |
+| `docker-compose build`   | Reconstrói as imagens                                |
+| `docker-compose restart` | Reinicia todos os serviços                           |
+| Comando                  | O que faz                                             |
+| ------------------------ | ----------------------------------------------------- |
+| `docker system prune`    | Remove containers, redes e volumes **não utilizados** |
+| `docker system prune -a` | Remove **tudo** (inclui imagens não usadas)           |
+| `docker image prune`     | Remove apenas imagens não usadas                      |
+| `docker container prune` | Remove apenas containers parados                      |
+| `docker volume prune`    | Remove apenas volumes órfãos                          |
+ver ip dos containers
+docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' nome_do_container
+parar todos os containers
+docker stop $(docker ps -aq)
+remover todos os containers
+docker rm $(docker ps -aq)
